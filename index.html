@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Plans — Task 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Clean White Background with Cursor-Reactive Spotlight Grid -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <section class="pricing-section">
+    <!-- Clean Header -->
+    <header class="pricing-header">
+      <h1>Plans for your need</h1>
+      <p>Pick a plan that fits where you are right now. Upgrade or switch billing anytime with zero hassle.</p>
+
+      <!-- Borderless White Pill Toggle with Drop Shadow -->
+      <div class="pill-toggle" id="pillToggle" data-mode="free">
+        <div class="pill-slider" id="pillSlider"></div>
+
+        <!-- Left Half: Free -->
+        <button type="button" class="pill-half left-half active" id="freeBtn">
+          <span class="pill-title">Free</span>
+        </button>
+
+        <!-- Right Half: Premium -> Monthly | Annual -->
+        <div class="pill-half right-half" id="premiumContainer">
+          <button type="button" class="premium-trigger" id="premiumBtn">
+            <span class="pill-title">Premium</span>
+            <span class="pill-sub">Monthly &bull; Annual</span>
+          </button>
+
+          <div class="billing-split" id="billingSplit">
+            <button type="button" class="split-option" id="monthlyBtn">Monthly</button>
+            <button type="button" class="split-option" id="annualBtn">Annual</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Savings Note Below Toggle -->
+      <p class="savings-note" id="savingsNote">
+        <span class="savings-highlight">Save 33%</span> on a yearly subscription
+      </p>
+    </header>
+
+    <!-- 3 Evenly Aligned Cards -->
+    <div class="cards-grid">
+
+      <!-- Card 1: Starter -->
+      <article class="pricing-card" id="starterCard">
+        <div class="card-top">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M4 15C6.5 9.5 10.5 9.5 13 15C15.5 20.5 19.5 20.5 21.5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M4 9C6.5 3.5 10.5 3.5 13 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.45"/>
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="plan-name">Starter</h2>
+        <p class="plan-desc">Essential tools for personal exploration and early ideas.</p>
+
+        <div class="price-row">
+          <span class="price-amount" id="starterPrice">$0</span>
+          <span class="price-period">/month</span>
+        </div>
+
+        <button type="button" class="card-btn" onclick="selectPlan(this, 'Starter', '$0/month')">Get Started</button>
+
+        <div class="features-section">
+          <h3 class="features-heading">Features</h3>
+          <ul class="features-list">
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Unlimited updates and products</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Custom permission controls</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Standard cloud infrastructure</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 2: Pro -->
+      <article class="pricing-card featured" id="proCard">
+        <div class="card-top">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M4 15C6.5 9.5 10.5 9.5 13 15C15.5 20.5 19.5 20.5 21.5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M4 9C6.5 3.5 10.5 3.5 13 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.55"/>
+            </svg>
+          </div>
+          <span class="pick-text">Top Pick</span>
+        </div>
+
+        <h2 class="plan-name">Pro</h2>
+        <p class="plan-desc">Advanced reliability and speed for daily creative work.</p>
+
+        <div class="price-row">
+          <span class="price-amount" id="proPrice">$24</span>
+          <span class="price-period" id="proPeriod">/month</span>
+        </div>
+
+        <button type="button" class="card-btn" onclick="selectPlan(this, 'Pro', document.getElementById('proPrice').innerText + document.getElementById('proPeriod').innerText)">Get Started</button>
+
+        <div class="features-section">
+          <h3 class="features-heading">Features</h3>
+          <ul class="features-list">
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Unlimited updates and products</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Custom permission controls</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Priority cloud infrastructure</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Automated daily backups</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Card 3: Enterprise -->
+      <article class="pricing-card" id="enterpriseCard">
+        <div class="card-top">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M4 15C6.5 9.5 10.5 9.5 13 15C15.5 20.5 19.5 20.5 21.5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M4 9C6.5 3.5 10.5 3.5 13 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.45"/>
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="plan-name">Enterprise</h2>
+        <p class="plan-desc">Dedicated scale and custom control for growing teams.</p>
+
+        <div class="price-row">
+          <span class="price-amount" id="enterprisePrice">$49</span>
+          <span class="price-period" id="enterprisePeriod">/month</span>
+        </div>
+
+        <button type="button" class="card-btn" onclick="selectPlan(this, 'Enterprise', document.getElementById('enterprisePrice').innerText + document.getElementById('enterprisePeriod').innerText)">Get Started</button>
+
+        <div class="features-section">
+          <h3 class="features-heading">Features</h3>
+          <ul class="features-list">
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Unlimited updates and products</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Custom permission controls</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Dedicated cloud infrastructure</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Priority custom updates</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Custom micro-animations</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
